@@ -1,0 +1,6 @@
+# Current tasks
+
+- [x] Create polished animated website and four articles.
+- [x] Connect and verify private booking requests and owner notifications.
+- [x] Test calculator, chat, mobile layout and navigation.
+- [ ] Real phone, rates, project photos and customer reviews await owner details.

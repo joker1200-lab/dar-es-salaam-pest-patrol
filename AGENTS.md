@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Website architecture
+
+- Keep the main marketing sections on the home route and fixed journal articles under `/journal/$slug`; the four-article collection is intentionally bounded.
+- Validate booking input using the shared Zod schema on both client and server; write requests only through the server handler to keep personal data private.
+- Owner notifications follow successful booking storage and use the request ID for email idempotency; notification failure must not lose the request.
+- Keep calculator rates explicitly illustrative until the owner supplies approved prices; cover calculation and input boundaries with tests.
+- Use semantic color tokens, reduced-motion support, and CSS 3D-style chat controls to keep the animated site lightweight.

@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import {
+  ArrowDown,
   ArrowUpRight,
   ArrowRight,
   Sparkles,
@@ -17,29 +18,30 @@ import {
   X,
   MessageCircle,
   ChevronDown,
-  CalendarDays,
   MoveRight,
   LockKeyhole,
   BadgeCheck,
+  Clock3,
 } from "lucide-react";
 import cleaning from "@/assets/cleaning.asset.json";
 import pest from "@/assets/fumigation.asset.json";
 import { bookingSchema, services, fumigationEstimate } from "@/lib/booking";
 import { submitBooking } from "@/lib/booking.functions";
 import { articles } from "@/lib/articles";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vin Vinto | A cleaner space. A better life." },
+      { title: "Vin Vinto | Clean space. Clear mind." },
       {
         name: "description",
         content:
-          "Cleaning and fumigation services for homes and businesses in Dar es Salaam. Request a booking with Vin Vinto.",
+          "Considered cleaning and fumigation for homes and workplaces in Dar es Salaam. Request your Vin Vinto booking online.",
       },
-      { property: "og:title", content: "Vin Vinto | Cleaning & Fumigation" },
+      { property: "og:title", content: "Vin Vinto | Clean space. Clear mind." },
       {
         property: "og:description",
-        content: "Thoughtful care for your home, workplace and peace of mind in Dar es Salaam.",
+        content: "A fresher home, a brighter workplace and more room for what matters in Dar es Salaam.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -47,32 +49,34 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
+
 const serviceCards = [
   {
     icon: House,
     name: "Home cleaning",
-    text: "From everyday refreshes to a spotless new beginning. A little care for every corner.",
-    tag: "A home that feels like home",
+    text: "From everyday refreshes to a spotless new beginning. Thoughtful care for every corner of your home.",
+    tag: "Come home to calm",
   },
   {
     icon: Building2,
     name: "Office cleaning",
-    text: "Welcoming spaces, focused teams. Professional cleaning that works around your business.",
-    tag: "Make a great first impression",
+    text: "Welcoming spaces, focused teams. Professional cleaning that works around your business and your people.",
+    tag: "Make work feel better",
   },
   {
     icon: Sparkles,
     name: "Deep cleaning",
-    text: "Beyond the surface. Detailed attention for those hard-to-reach and often-forgotten places.",
-    tag: "The details make the difference",
+    text: "Beyond the surface. Detailed attention for hard-to-reach, often-forgotten places that need a fresh start.",
+    tag: "Every detail matters",
   },
   {
     icon: Bug,
     name: "Fumigation & pest control",
-    text: "Targeted pest treatments for your property, with clear preparation and aftercare guidance.",
-    tag: "Take back your peace of mind",
+    text: "Targeted pest treatments for your property, with clear preparation, aftercare and re-entry guidance.",
+    tag: "Reclaim your comfort",
   },
 ];
+
 const faqs = [
   [
     "Which areas do you serve?",
@@ -99,35 +103,56 @@ const faqs = [
     "Complete the booking request at the top of this page. Your request is securely saved for the team to review. Your selected date is a preference, not a confirmed appointment.",
   ],
 ];
+
+function Brand() {
+  return (
+    <span className="brand-lockup">
+      <span className="brand-mark" aria-hidden="true">
+        V<span>✦</span>
+      </span>
+      <span className="brand-name">
+        vin vinto<small>CLEANING & FUMIGATION</small>
+      </span>
+    </span>
+  );
+}
+
 function Proof({ variant = "" }: { variant?: string }) {
   return (
     <div className={`proof-strip ${variant}`}>
-      <span>
-        <ShieldCheck size={19} /> Care for your peace of mind
-      </span>
-      <span>
-        <MapPin size={18} /> Locally focused in Dar es Salaam
-      </span>
-      <span>
-        <LockKeyhole size={17} /> Your privacy comes first
-      </span>
+      <span className="proof-title">THE VIN VINTO STANDARD</span>
+      <div>
+        <span>
+          <ShieldCheck size={18} /> Care for your peace of mind
+        </span>
+        <span>
+          <MapPin size={17} /> Locally focused in Dar es Salaam
+        </span>
+        <span>
+          <LockKeyhole size={16} /> Your privacy comes first
+        </span>
+      </div>
     </div>
   );
 }
+
 function Booking() {
   const [error, setError] = useState("");
   const save = useServerFn(submitBooking);
   const mutation = useMutation({ mutationFn: save });
   return (
     <div className="booking-card" id="booking">
-      <div className="booking-eyebrow">
-        <span className="little-dot" /> LET’S MAKE IT SPOTLESS
+      <div className="booking-topline">
+        <span className="booking-eyebrow">
+          <span className="little-dot" /> REQUEST A BOOKING
+        </span>
+        <span>01 — 05</span>
       </div>
-      <h2>Book your fresh start.</h2>
-      <p>Tell us what you need. We’ll take it from here.</p>
+      <h2>Your fresh start<br />begins here.</h2>
+      <p>Share a few details. We’ll take it from there.</p>
       {mutation.isSuccess ? (
         <div className="booking-success" role="status">
-          <BadgeCheck size={42} />
+          <BadgeCheck size={46} />
           <h3>Your request is saved.</h3>
           <p>The team will review your request. Your appointment is not confirmed yet.</p>
           <button className="button secondary" onClick={() => mutation.reset()}>
@@ -198,24 +223,26 @@ function Booking() {
             </p>
           )}
           <button className="button primary full" disabled={mutation.isPending} type="submit">
-            {mutation.isPending ? "Saving your request…" : "Request a booking"}
+            {mutation.isPending ? "Saving your request…" : "Request my booking"}
             <ArrowUpRight size={20} />
           </button>
           <div className="form-foot">
-            <LockKeyhole size={12} /> Your details stay private. No payment required.
+            <LockKeyhole size={12} /> Private details. No payment. No pressure.
           </div>
         </form>
       )}
     </div>
   );
 }
+
 function Calculator() {
   const [area, setArea] = useState(100);
   const [intensity, setIntensity] = useState<"standard" | "heavy">("standard");
   const estimate = fumigationEstimate(area, intensity);
   return (
-    <div className="calculator-card">
+    <div className="calculator-card reveal">
       <div className="calculator-controls">
+        <span className="calculator-step">01 / YOUR SPACE</span>
         <label>
           Property size<span>{area} m²</span>
           <input
@@ -243,11 +270,15 @@ function Calculator() {
             <option value="heavy">Heavy infestation</option>
           </select>
         </label>
+        <span className="calculator-note">
+          <ShieldCheck size={18} /> A starting point, never a surprise quote.
+        </span>
       </div>
       <div className="estimate">
-        <span>ILLUSTRATIVE ESTIMATE</span>
+        <span>02 / ILLUSTRATIVE ESTIMATE</span>
         <div>
-          <small>TZS</small> <strong aria-live="polite">{estimate.toLocaleString("en-US")}</strong>
+          <small>TZS</small>
+          <strong aria-live="polite">{estimate.toLocaleString("en-US")}</strong>
         </div>
         <p>
           Sample rates only: TZS 800/m², minimum TZS 60,000. Heavy treatment adds 40%. Not an
@@ -260,6 +291,7 @@ function Calculator() {
     </div>
   );
 }
+
 function Chat() {
   const [open, setOpen] = useState(false);
   const [answer, setAnswer] = useState("");
@@ -326,6 +358,7 @@ function Chat() {
     </div>
   );
 }
+
 function Home() {
   const [menu, setMenu] = useState(false);
   useEffect(() => {
@@ -342,31 +375,28 @@ function Home() {
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
   return (
-    <div>
+    <div id="top">
       <div className="topbar">
         <span>
-          <MapPin size={13} /> Proudly serving Dar es Salaam, Tanzania
+          <MapPin size={13} /> Dar es Salaam, Tanzania
         </span>
+        <span>Homes · Workplaces · Pest control</span>
         <span>
-          Clean spaces. Healthy living. <Sparkles size={13} />
+          Make room for living <Sparkles size={13} />
         </span>
       </div>
       <header className="header">
-        <a href="#" className="brand" aria-label="Vin Vinto home">
-          <span className="brand-mark">
-            v<span>✦</span>
-          </span>
-          <span>
-            vin vinto<small>CLEANING & FUMIGATION</small>
-          </span>
+        <a href="#top" className="brand" aria-label="Vin Vinto home">
+          <Brand />
         </a>
         <nav className={menu ? "nav mobile-open" : "nav"} aria-label="Main navigation">
           {[
             ["Services", "services"],
-            ["Why Vin Vinto", "about"],
-            ["Our work", "work"],
-            ["Insights", "insights"],
+            ["Our approach", "about"],
+            ["Private showcase", "work"],
+            ["Journal", "insights"],
             ["FAQs", "faq"],
           ].map(([title, id]) => (
             <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>
@@ -374,9 +404,8 @@ function Home() {
             </a>
           ))}
         </nav>
-        <a href="#booking" className="button primary nav-book">
-          Book a service
-          <ArrowUpRight size={17} />
+        <a href="#booking" className="button light nav-book">
+          Book a service <ArrowUpRight size={17} />
         </a>
         <button
           className="menu-button"
@@ -389,126 +418,116 @@ function Home() {
       </header>
       <main>
         <section className="hero">
-          <div className="hero-copy">
-            <span className="eyebrow">
-              <span className="little-dot" /> YOUR SPACE. OUR CARE.
-            </span>
-            <h1>
-              A cleaner space.
-              <br />A{" "}
-              <span>
-                better life.
-                <svg viewBox="0 0 330 18" aria-hidden="true">
-                  <path d="M3 12 Q170 -6 325 10" />
-                </svg>
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="hero-layout">
+            <div className="hero-copy">
+              <span className="eyebrow hero-eyebrow">
+                <span className="little-dot" /> YOUR SPACE. OUR CRAFT.
               </span>
-            </h1>
-            <p>
-              Expert cleaning and fumigation for homes and businesses in Dar es Salaam. We handle
-              the mess, so you can enjoy what matters.
-            </p>
-            <div className="hero-actions">
-              <a href="#services" className="button primary">
-                Discover our services <ArrowUpRight size={19} />
-              </a>
-              <span className="hero-note">
-                <ShieldCheck size={22} /> Thoughtful service.
-                <br />A fresh perspective.
-              </span>
-            </div>
-            <div className="hero-signature">
-              <span className="mini-icon">
-                <Leaf size={18} />
-              </span>{" "}
-              A fresh start for every kind of space.
-            </div>
-          </div>
-          <div className="hero-visual">
-            <img
-              src={cleaning.url}
-              width="1792"
-              height="1008"
-              fetchPriority="high"
-              alt="Cleaning professional caring for a sunlit living room"
-            />
-            <div className="photo-badge">
-              <span>
-                <Sparkles size={23} />
-              </span>
-              <div>
-                Clean feels good.<small>Leave the details to us.</small>
-              </div>
-            </div>
-            <span className="hero-image-label">A LITTLE CARE. A BIG DIFFERENCE.</span>
-          </div>
-          <div className="hero-bottom">
-            <div className="hero-bottom-copy">
-              <span className="small-label">LESS MESS. MORE LIVING.</span>
-              <h2>
-                Good days begin
-                <br />
-                with a <em>fresh space.</em>
-              </h2>
-              <p>
-                A home you love coming back to. An office you’re proud to welcome people into. A
-                space that simply feels right.
+              <h1>
+                Clean space.<br />
+                <em>Clear mind.</em>
+              </h1>
+              <p className="hero-intro">
+                Considered cleaning and fumigation for the spaces where life happens. Serving homes
+                and businesses across Dar es Salaam.
               </p>
-              <div className="check-lines">
-                <span>
-                  <Check size={17} /> Cleaning tailored to your needs
-                </span>
-                <span>
-                  <Check size={17} /> Clear guidance, from start to finish
-                </span>
-                <span>
-                  <Check size={17} /> Homes, offices & commercial spaces
+              <div className="hero-actions">
+                <a href="#services" className="button light">
+                  Find your fresh start <ArrowDown size={18} />
+                </a>
+                <span className="hero-note">
+                  <ShieldCheck size={22} /> Careful service.<br />Clear guidance.
                 </span>
               </div>
+              <div className="hero-visual">
+                <img
+                  src={cleaning.url}
+                  width="1792"
+                  height="1008"
+                  fetchPriority="high"
+                  alt="Cleaning professional caring for a sunlit living room"
+                />
+                <div className="hero-image-shade" />
+                <div className="photo-badge">
+                  <span>LESS MESS.</span>
+                  <strong>More living.</strong>
+                </div>
+                <div className="orbit-stamp" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <defs>
+                      <path id="orbit" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
+                    </defs>
+                    <text>
+                      <textPath href="#orbit">FRESH SPACE • CLEAR MIND • </textPath>
+                    </text>
+                  </svg>
+                  <Sparkles size={27} />
+                </div>
+              </div>
             </div>
-            <Booking />
+            <div className="hero-booking">
+              <Booking />
+              <div className="hero-assurance">
+                <span><Check size={15} /> Tailored to your space</span>
+                <span><Clock3 size={15} /> A date that works for you</span>
+              </div>
+            </div>
+          </div>
+          <div className="hero-footnote">
+            <span>VIN VINTO / DAR ES SALAAM</span>
+            <span>Scroll to feel the difference <ArrowDown size={14} /></span>
           </div>
         </section>
-        <Proof />
-        <section id="services" className="section">
+
+        <div className="moving-ribbon" aria-label="Cleaning, fumigation, homes and workplaces">
+          <div>
+            <span>CLEAN HOMES</span><i>✦</i><span>BRIGHTER WORKPLACES</span><i>✦</i>
+            <span>TARGETED PEST CONTROL</span><i>✦</i><span>MORE ROOM FOR LIVING</span><i>✦</i>
+            <span aria-hidden="true">CLEAN HOMES</span><i aria-hidden="true">✦</i>
+            <span aria-hidden="true">BRIGHTER WORKPLACES</span><i aria-hidden="true">✦</i>
+            <span aria-hidden="true">TARGETED PEST CONTROL</span><i aria-hidden="true">✦</i>
+            <span aria-hidden="true">MORE ROOM FOR LIVING</span><i aria-hidden="true">✦</i>
+          </div>
+        </div>
+
+        <section id="services" className="section services-section">
           <div className="section-heading reveal">
             <div>
-              <span className="eyebrow">WHAT WE DO</span>
-              <h2>
-                Every space deserves
-                <br />a little <em>extra care.</em>
-              </h2>
+              <span className="eyebrow">WHAT WE DO / 01</span>
+              <h2>The art of a<br /><em>well-kept space.</em></h2>
             </div>
             <p>
-              One team. A full range of services.
-              <br />
-              Find the right fresh start for your space.
+              One thoughtful team. Four ways to feel better<br />
+              in the place you live or work.
             </p>
           </div>
           <div className="service-grid">
             {serviceCards.map((s, i) => (
               <a href="#booking" className="service-card reveal" key={s.name}>
                 <div className="service-card-top">
-                  <span className="service-icon">
-                    <s.icon size={27} />
-                  </span>
                   <span className="service-number">0{i + 1}</span>
+                  <span className="service-icon"><s.icon size={30} strokeWidth={1.5} /></span>
                 </div>
+                <span className="service-tag">{s.tag}</span>
                 <h3>{s.name}</h3>
                 <p>{s.text}</p>
                 <span className="service-link">
-                  Explore service
-                  <ArrowUpRight size={19} />
+                  Request this service
+                  <span><ArrowUpRight size={21} /></span>
                 </span>
               </a>
             ))}
           </div>
           <div className="section-proof">
-            <BadgeCheck size={17} />
+            <BadgeCheck size={18} />
             <span>Care you can see. Details you can feel.</span>
             <span className="proof-pending">Verified customer reviews coming soon</span>
           </div>
         </section>
+
         <section id="about" className="about-section">
+          <div className="about-word" aria-hidden="true">CARE</div>
           <div className="about-image reveal">
             <img
               src={pest.url}
@@ -518,52 +537,29 @@ function Home() {
               alt="Pest-control technician working at a tropical property"
             />
             <div className="image-caption">
-              <ShieldCheck size={28} />
-              <span>
-                Your peace of mind.
-                <br />
-                <strong>Our daily purpose.</strong>
-              </span>
+              <ShieldCheck size={27} />
+              <span>Your peace of mind.<br /><strong>Our daily purpose.</strong></span>
             </div>
+            <span className="vertical-caption">DAR ES SALAAM / TANZANIA</span>
           </div>
           <div className="about-copy reveal">
-            <span className="eyebrow">THE VIN VINTO DIFFERENCE</span>
-            <h2>
-              Not just cleaner.
-              <br />
-              <em>More cared for.</em>
-            </h2>
+            <span className="eyebrow">THE VIN VINTO DIFFERENCE / 02</span>
+            <h2>Not just cleaner.<br /><em>More cared for.</em></h2>
             <p>
-              We believe a clean space changes how you feel. That’s why our approach is about more
-              than a checklist — it’s about listening, showing care and getting the details right.
+              We believe a clean space changes how you feel. Our approach goes beyond a checklist —
+              it means listening, showing care and getting the small details right.
             </p>
             {[
-              [
-                ShieldCheck,
-                "Thoughtful, professional care",
-                "A service plan built around your property and your needs.",
-              ],
-              [
-                Leaf,
-                "The right approach for your space",
-                "Suitable products, careful methods and clear aftercare guidance.",
-              ],
-              [
-                MapPin,
-                "Local knowledge. Personal attention.",
-                "Based in Dar es Salaam, with a focus on the people and spaces here.",
-              ],
-            ].map(([Icon, title, text]) => {
+              [ShieldCheck, "Thoughtful, professional care", "A service plan built around your property and your needs."],
+              [Leaf, "The right approach for your space", "Suitable products, careful methods and clear aftercare guidance."],
+              [MapPin, "Local knowledge. Personal attention.", "Based in Dar es Salaam, focused on the people and spaces here."],
+            ].map(([Icon, title, text], index) => {
               const I = Icon as typeof ShieldCheck;
               return (
                 <div className="value" key={String(title)}>
-                  <span>
-                    <I size={23} />
-                  </span>
-                  <div>
-                    <h3>{String(title)}</h3>
-                    <p>{String(text)}</p>
-                  </div>
+                  <span className="value-number">0{index + 1}</span>
+                  <span className="value-icon"><I size={22} /></span>
+                  <div><h3>{String(title)}</h3><p>{String(text)}</p></div>
                 </div>
               );
             })}
@@ -572,135 +568,101 @@ function Home() {
             </a>
           </div>
         </section>
-        <Proof variant="cream" />
-        <section id="work" className="section">
+        <Proof variant="dark-proof" />
+
+        <section id="work" className="section work-section">
           <div className="section-heading reveal">
             <div>
-              <span className="eyebrow">SPACES, TRANSFORMED</span>
-              <h2>
-                The care behind
-                <br />
-                <em>the clean.</em>
-              </h2>
+              <span className="eyebrow">PRIVATE SHOWCASE / 03</span>
+              <h2>Spaces, transformed.<br /><em>Identities, protected.</em></h2>
             </div>
             <div>
-              <p>
-                A glimpse of the spaces we care for.
-                <br />
-                Client identities always stay private.
-              </p>
-              <span className="sample-note">
-                Illustrative showcases · not verified client projects
-              </span>
+              <p>A glimpse of the environments we care for.<br />Client company names always stay private.</p>
+              <span className="sample-note">Illustrative showcases · not verified client projects</span>
             </div>
           </div>
           <div className="portfolio-grid">
             {[
-              ["Residential care", "A fresh start at home", cleaning.url],
-              ["Commercial care", "Room for better work", cleaning.url],
-              ["Pest control", "Comfort without compromise", pest.url],
-            ].map(([tag, title, img], i) => (
+              ["Residential care", "A fresh start at home", cleaning.url, "01"],
+              ["Commercial care", "Room for better work", cleaning.url, "02"],
+              ["Pest control", "Comfort without compromise", pest.url, "03"],
+            ].map(([tag, title, img, number], i) => (
               <div className={`portfolio-card reveal portfolio-${i}`} key={title}>
                 <img src={img} width="1792" height="1008" loading="lazy" alt={title} />
-                <span className="portfolio-tag">{tag}</span>
+                <span className="portfolio-tag"><LockKeyhole size={12} /> {tag}</span>
+                <span className="portfolio-number">{number}</span>
                 <div>
-                  <span>DAR ES SALAAM</span>
+                  <span>DAR ES SALAAM · PRIVATE CLIENT</span>
                   <h3>{title}</h3>
-                  <span className="portfolio-arrow">
-                    <ArrowUpRight size={22} />
-                  </span>
+                  <span className="portfolio-arrow"><ArrowUpRight size={23} /></span>
                 </div>
               </div>
             ))}
           </div>
           <div className="section-proof">
-            <LockKeyhole size={17} />
+            <LockKeyhole size={18} />
             <span>Real care should never come at the cost of your privacy.</span>
           </div>
         </section>
+
         <section className="calculator-section" id="calculator">
           <div className="calculator-copy reveal">
-            <span className="eyebrow">A LITTLE CLARITY, UP FRONT</span>
-            <h2>
-              A pest-free space.
-              <br />
-              <em>What could it cost?</em>
-            </h2>
+            <span className="eyebrow">FUMIGATION CALCULATOR / 04</span>
+            <h2>Plan with<br /><em>a little clarity.</em></h2>
             <p>
-              Get an idea of your fumigation budget in seconds. Adjust your property size and
-              treatment level to explore a sample estimate.
+              Explore a sample fumigation budget in seconds. Adjust your property size and treatment
+              level to see how the illustrative estimate changes.
             </p>
-            <span className="calculator-note">
-              <ShieldCheck size={18} /> No hidden commitment. Just a starting point.
-            </span>
           </div>
           <Calculator />
         </section>
         <Proof />
+
         <section className="process-section section">
-          <div className="center-heading reveal">
-            <span className="eyebrow">SIMPLE FROM THE START</span>
-            <h2>
-              Your fresh start.
-              <br />
-              <em>In three easy steps.</em>
-            </h2>
+          <div className="section-heading reveal">
+            <div>
+              <span className="eyebrow">HOW IT WORKS / 05</span>
+              <h2>Simple from<br /><em>the very start.</em></h2>
+            </div>
+            <p>Three clear steps between you<br />and a space that feels lighter.</p>
           </div>
           <div className="steps">
             {[
-              [
-                "01",
-                "Tell us about your space",
-                "Choose your service and share a few details through our booking form.",
-              ],
-              [
-                "02",
-                "Let’s make a plan",
-                "We review your needs and confirm the scope, price and availability with you.",
-              ],
-              [
-                "03",
-                "Enjoy the difference",
-                "Leave the agreed service to the team and look forward to a fresher space.",
-              ],
+              ["01", "Tell us about your space", "Choose your service and share a few details through our booking form."],
+              ["02", "Let’s make a plan", "We review your needs and confirm the scope, price and availability with you."],
+              ["03", "Enjoy the difference", "Leave the agreed service to the team and look forward to a fresher space."],
             ].map(([n, title, text]) => (
               <div className="step reveal" key={n}>
                 <span>{n}</span>
+                <div className="step-dot" />
                 <h3>{title}</h3>
                 <p>{text}</p>
               </div>
             ))}
           </div>
           <div className="section-proof">
-            <Check size={17} />
+            <Check size={18} />
             <span>Your needs first. Your appointment confirmed directly.</span>
           </div>
         </section>
+
         <section className="insights-section section" id="insights">
           <div className="section-heading reveal">
             <div>
-              <span className="eyebrow">THE CLEAN LIVING JOURNAL</span>
-              <h2>
-                A little know-how.
-                <br />
-                <em>A healthier space.</em>
-              </h2>
+              <span className="eyebrow">THE CLEAN LIVING JOURNAL / 06</span>
+              <h2>Good spaces begin<br /><em>with good habits.</em></h2>
             </div>
-            <p>
-              Practical tips from the world of cleaning
-              <br />
-              and pest control. Made for everyday life.
-            </p>
+            <p>Practical notes on cleaning and pest control.<br />Made for everyday life.</p>
           </div>
           <div className="blog-grid">
             {articles.map((a, i) => (
               <Link
-                className="blog-card reveal"
+                className={`blog-card blog-card-${i} reveal`}
                 key={a.slug}
                 to="/journal/$slug"
                 params={{ slug: a.slug }}
               >
-                <div className={`blog-image blog-image-${i}`}>
+                <div className="blog-image">
                   <img
                     src={a.image === "clean" ? cleaning.url : pest.url}
                     width="1792"
@@ -708,97 +670,68 @@ function Home() {
                     loading="lazy"
                     alt=""
                   />
-                  <span>
-                    <ArrowUpRight size={21} />
-                  </span>
+                  <span><ArrowUpRight size={22} /></span>
+                  <small>0{i + 1}</small>
                 </div>
-                <span className="blog-category">{a.category}</span>
-                <h3>{a.title}</h3>
-                <span className="blog-read">
-                  {a.read}
-                  <MoveRight size={17} />
-                </span>
+                <div className="blog-copy">
+                  <span className="blog-category">{a.category}</span>
+                  <h3>{a.title}</h3>
+                  <span className="blog-read">{a.read}<MoveRight size={18} /></span>
+                </div>
               </Link>
             ))}
           </div>
           <div className="section-proof">
-            <Leaf size={17} />
+            <Leaf size={18} />
             <span>Small everyday habits. A lasting difference.</span>
           </div>
         </section>
+
         <section className="faq-section section" id="faq">
           <div className="faq-intro reveal">
-            <span className="eyebrow">GOOD QUESTIONS. CLEAR ANSWERS.</span>
-            <h2>
-              Wondering
-              <br />
-              <em>about something?</em>
-            </h2>
-            <p>Here are a few things you might like to know before your fresh start.</p>
-            <a href="#booking" className="text-link">
-              Ask us when you book <ArrowUpRight size={18} />
-            </a>
+            <span className="eyebrow">NEED TO KNOW / 07</span>
+            <h2>A little more<br /><em>peace of mind.</em></h2>
+            <p>Good questions deserve clear answers. Here’s what to know before your fresh start.</p>
+            <a href="#booking" className="text-link">Ask us when you book <ArrowUpRight size={18} /></a>
           </div>
           <div className="faq-list">
-            {faqs.map(([q, a]) => (
-              <details key={q} className="faq-item">
-                <summary>
-                  {q}
-                  <ChevronDown size={19} />
-                </summary>
+            {faqs.map(([q, a], i) => (
+              <details key={q} className="faq-item" open={i === 0}>
+                <summary><span>0{i + 1}</span>{q}<ChevronDown size={20} /></summary>
                 <p>{a}</p>
               </details>
             ))}
           </div>
         </section>
         <Proof variant="cream" />
+
         <section className="closing-cta">
-          <span className="cta-spark" aria-hidden="true">
-            ✦
-          </span>
-          <span className="eyebrow">LET’S MAKE ROOM FOR BETTER</span>
-          <h2>
-            Your space deserves this.
-            <br />
-            <em>So do you.</em>
-          </h2>
-          <p>A cleaner home. A fresher office. A little more peace of mind.</p>
-          <a href="#booking" className="button light">
+          <div className="cta-orbit" aria-hidden="true">✦</div>
+          <span className="eyebrow">YOUR SPACE DESERVES THIS. SO DO YOU.</span>
+          <h2>Ready to feel<br /><em>the difference?</em></h2>
+          <p>A cleaner home. A brighter workplace. More room for what matters.</p>
+          <a href="#booking" className="button primary">
             Book your fresh start <ArrowUpRight size={20} />
           </a>
+          <span className="cta-side-note">DAR ES SALAAM · TANZANIA</span>
         </section>
       </main>
       <footer>
+        <div className="footer-top">
+          <a href="#top" className="brand"><Brand /></a>
+          <h2>Clean spaces.<br /><em>Healthy living.</em></h2>
+          <a href="#booking" className="footer-circle" aria-label="Request a booking"><ArrowUpRight size={32} /></a>
+        </div>
         <div className="footer-main">
-          <a href="#" className="brand">
-            <span className="brand-mark">
-              v<span>✦</span>
-            </span>
-            <span>
-              vin vinto<small>CLEANING & FUMIGATION</small>
-            </span>
-          </a>
-          <p>
-            Clean spaces. Healthy living.
-            <br />
-            Dar es Salaam, Tanzania.
-          </p>
-          <div>
-            <strong>Explore</strong>
-            <a href="#services">Our services</a>
-            <a href="#work">Our work</a>
-            <a href="#insights">Our journal</a>
-          </div>
-          <div>
-            <strong>Let’s connect</strong>
-            <a href="#booking">Request a booking</a>
-            <a href="#calculator">Fumigation estimate</a>
-            <a href="#faq">Frequently asked questions</a>
-          </div>
+          <p>Considered cleaning and fumigation<br />for homes and workplaces in<br />Dar es Salaam, Tanzania.</p>
+          <div><strong>Explore</strong><a href="#services">Our services</a><a href="#about">Our approach</a><a href="#work">Private showcase</a></div>
+          <div><strong>Discover</strong><a href="#insights">Clean living journal</a><a href="#calculator">Fumigation estimate</a><a href="#faq">Frequently asked questions</a></div>
+          <div><strong>Start here</strong><a href="#booking">Request a booking</a><span>Your preferred date is confirmed directly.</span></div>
         </div>
         <div className="footer-bottom">
           <span>© {2026} Vin Vinto. All rights reserved.</span>
           <span>Made with care. For the spaces you love.</span>
+          <a href="#top">Back to top <ArrowUpRight size={13} /></a>
         </div>
       </footer>
       <Chat />

@@ -28,6 +28,7 @@ import pest from "@/assets/fumigation.asset.json";
 import { bookingSchema, services, fumigationEstimate } from "@/lib/booking";
 import { submitBooking } from "@/lib/booking.functions";
 import { articles } from "@/lib/articles";
+import { VAssistant } from "@/components/v-assistant";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -293,70 +294,7 @@ function Calculator() {
 }
 
 function Chat() {
-  const [open, setOpen] = useState(false);
-  const [answer, setAnswer] = useState("");
-  const hydrated = useHydrated();
-  return (
-    <div className="chat-container">
-      {open && (
-        <div className="chat-panel" role="dialog" aria-label="Vin Vinto service assistant">
-          <div className="chat-heading">
-            <span className="chat-orb">
-              <Sparkles size={23} />
-            </span>
-            <div>
-              <strong>Vinto assistant</strong>
-              <small>Your fresh-start guide</small>
-            </div>
-            <button onClick={() => setOpen(false)} aria-label="Close chat">
-              <X size={19} />
-            </button>
-          </div>
-          <p>Hello! A cleaner space is one step away. What can I help you with?</p>
-          <small className="chat-disclaimer">Quick answers, not a live agent.</small>
-          {["Explore services", "Fumigation pricing", "Make a booking"].map((q, i) => (
-            <button
-              className="chat-question"
-              key={q}
-              onClick={() =>
-                setAnswer(
-                  i === 0
-                    ? "We offer home, office and deep cleaning, plus fumigation and pest control in Dar es Salaam."
-                    : i === 1
-                      ? "Use our calculator for an illustrative estimate. The team confirms your actual price after discussing the property and pests."
-                      : "Fill in the booking form with your name, phone, area and preferred date. A request is not a confirmed appointment.",
-                )
-              }
-            >
-              {q}
-              <ArrowUpRight size={15} />
-            </button>
-          ))}
-          {answer && (
-            <p className="chat-answer" aria-live="polite">
-              {answer}
-            </p>
-          )}
-          <a href="#booking" className="chat-book" onClick={() => setOpen(false)}>
-            Request a booking <ArrowRight size={16} />
-          </a>
-        </div>
-      )}
-      {hydrated && (
-        <button
-          className="chat-launch"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Hide service assistant" : "Open service assistant"}
-        >
-          <span className="chat-label">Let’s talk clean</span>
-          <span className="chat-orb">
-            {open ? <X size={26} /> : <MessageCircle size={29} />}
-            <i />
-          </span>
-        </button>
-      )}
-    </div>
-  );
+  return <VAssistant />;
 }
 
 function Home() {

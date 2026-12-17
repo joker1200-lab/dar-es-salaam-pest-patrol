@@ -38,3 +38,4 @@ use the editor.
 - Owner notifications follow successful booking storage and use the request ID for email idempotency; notification failure must not lose the request.
 - Keep calculator rates explicitly illustrative until the owner supplies approved prices; cover calculation and input boundaries with tests.
 - Use semantic color tokens, reduced-motion support, and CSS 3D-style chat controls to keep the animated site lightweight.
+- V uses a single visit-only conversation; AI calls stay server-side, and live voice uses the shared relay and stable hook to preserve microphone cleanup and usage finalization.
